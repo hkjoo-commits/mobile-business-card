@@ -167,7 +167,7 @@
     });
 
     function checkFields() {
-      const filled = ['nameKo','nameEn','department','position','email'].every(
+      const filled = ['nameKo','nameEn','email'].every(
         id => document.getElementById(id).value.trim() !== ''
       );
       const ok = filled && isValidPhone(phoneInput.value);
@@ -254,8 +254,10 @@
       text(data.nameEn, leftMargin, y, 600, 78);    y += 78 + 176;
 
       // [그룹2] 소속/직책/이메일/전화번호
-      text(data.department, leftMargin, y, 600, 72); y += 72 + 26;
-      text(data.position,   leftMargin, y, 600, 72); y += 72 + 36;
+      const dept = data.department;
+      const pos = data.position;
+      if (dept) { text(dept, leftMargin, y, 600, 72); y += 72 + (pos ? 26 : 36); }
+      if (pos)  { text(pos,  leftMargin, y, 600, 72); y += 72 + 36; }
       text(data.email,      leftMargin, y, 500, 70); y += 70 + 36;
       text(data.phone,      leftMargin, y, 500, 70); y += 70 + 176;
 
